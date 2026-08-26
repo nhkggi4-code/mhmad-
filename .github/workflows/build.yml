@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # خطوة فك ضغط ملف المشروع تلقائياً
+      # فك ضغط ملف المشروع
       - name: Unzip Project Files
         run: unzip -o "محمد2026.zip" -d .
 
@@ -20,9 +20,10 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
+      # جلب أحدث إصدار مستقر يضمن توفر Dart SDK 3.7+
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.19.0'
+          channel: 'stable'
 
       - run: flutter pub get
 
